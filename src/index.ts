@@ -12,5 +12,5 @@ app.get("/health", (_: Request, res: Response) => {
 });
 
 app.listen(port, () => {
-  console.log(`App is running on port ${port}`);
+  console.log(`App is running on ${port}`);
 });
