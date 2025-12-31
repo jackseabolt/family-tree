@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: family-depl
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: family
@@ -14,4 +14,5 @@ spec:
     spec:
       containers:
         - name: family
-          image: jackseabolt/family:0.0.1
+          image: jackseabolt/family
+          imagePullPolicy: Always

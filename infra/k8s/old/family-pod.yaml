@@ -5,4 +5,5 @@ metadata:
 spec:
   containers:
     - name: family
-      image: jackseabolt/family:0.0.1
+      image: jackseabolt/family
+      imagePullPolicy: Always

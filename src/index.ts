@@ -12,5 +12,6 @@ app.get("/health", (_: Request, res: Response) => {
 });
 
 app.listen(port, () => {
+  console.log("Updated again");
   console.log(`App is running on ${port}`);
 });
