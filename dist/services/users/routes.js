@@ -38,11 +38,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const controller = __importStar(require("./controller"));
+const validate_1 = require("../../middleware/validate");
+const schemas_1 = require("./schemas");
 /**
  * File contains routes associated with user objects
- * Note, this is not the same as auth
+ * Note, this is not the same as sessions
  */
 const userRouter = express_1.default.Router();
-userRouter.post("", controller.postUser);
+userRouter.post("", (0, validate_1.validate)(schemas_1.postUserSchema), controller.postUser);
 exports.default = userRouter;
 //# sourceMappingURL=routes.js.map

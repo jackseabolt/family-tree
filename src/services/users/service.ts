@@ -1,3 +1,9 @@
+import bcrypt from "bcrypt";
+import { User } from "../../models/user";
+
+/**
+ * Creates a user
+ */
 export async function createUser({
   username,
   password,
@@ -5,6 +11,18 @@ export async function createUser({
   username: string;
   password: string;
 }) {
-  // hash password
-  // save hashed password in database
+  if (!username) {
+    throw new Error("No username provided");
+  }
+
+  if (!password) {
+    throw new Error("No password provided");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 12);
+
+  await User.create({
+    username,
+    password: hashedPassword,
+  });
 }

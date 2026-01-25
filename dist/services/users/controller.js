@@ -37,11 +37,13 @@ exports.postUser = postUser;
 const userService = __importStar(require("./service"));
 async function postUser(req, res) {
     try {
-        await userService.createUser(req.params);
+        await userService.createUser(req.body);
         return res.status(201).send({ message: "User created" });
     }
     catch (error) {
-        return res.status(400).send({ message: "User was not created" });
+        if (error instanceof Error) {
+            return res.status(400).send({ message: error.message });
+        }
     }
 }
 //# sourceMappingURL=controller.js.map
